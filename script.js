@@ -36,5 +36,13 @@ updateBookings();
 // Hype extras: snow, confetti and trip dares.
 for(let i=0;i<45;i++){const f=document.createElement('i'),size=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}%;width:${size}px;height:${size}px;opacity:${.3+Math.random()*.6};animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;$('snow').appendChild(f);}
 $('imInBtn').addEventListener('click',()=>{const icons=['🎉','❄️','⛰','✨','🔥'];for(let i=0;i<40;i++){const c=document.createElement('span');c.className='confetti';c.textContent=icons[i%icons.length];c.style.left=Math.random()*96+'vw';c.style.fontSize=14+Math.random()*16+'px';c.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3600);}$('imInBtn').textContent='You’re in! 🏔';});
-const dares=['Make the chai stop order in your best movie-hero voice.','No phone for the whole sunset at Chilmiri Neck.','Give a one-minute New Year speech at dinner.','Take the group photo and make everyone jump.','Learn one local word and use it all day.','You’re the DJ for one hour. The car gets to rate you.','Carry the snack bag on the trek without eating any first.'];
-let lastDare=-1;$('dareBtn').addEventListener('click',()=>{let n;do{n=Math.floor(Math.random()*dares.length);}while(n===lastDare);lastDare=n;$('dareText').textContent=dares[n];});
+// Secret missions: one fixed challenge per player number, hidden until tapped.
+const missions=['Get someone to say “What a view!” without saying it first.','Get someone to sing a line of any song out loud.','Get someone to take a selfie of you, thinking it was their idea.','Get someone to give you the last bite of their snack.','Get someone to say “I’m freezing” and then do a warm-up dance with you.','Get someone to start a group high-five.','Get someone to tell a childhood story.','Get someone to do their best animal sound.','Get someone to say “Happy New Year” in a filmy voice.','Get someone to suggest a chai stop. No saying “chai” yourself.','Get someone to copy your pose in a photo.','Get someone to compliment the driver, once the car is parked.'];
+const picker=$('playerNo'),missionBox=$('missionText'),peek=$('peekBtn'),done=$('doneBtn'),idle=missionBox.textContent;
+let shown=false;
+function renderMission(){const n=picker.value;missionBox.textContent=shown&&n?missions[n-1]:idle;peek.textContent=shown?'Hide it 🙈':'Reveal my mission 🤫';done.textContent=n&&localStorage.getItem('chakrata-mission-done-'+n)==='1'?'Done ✓':'Mark as done';done.hidden=!shown;}
+picker.value=localStorage.getItem('chakrata-player')||'';
+picker.addEventListener('change',()=>{shown=false;localStorage.setItem('chakrata-player',picker.value);renderMission();});
+peek.addEventListener('click',()=>{if(!picker.value){picker.focus();missionBox.textContent='Pick your player number first.';return;}shown=!shown;renderMission();});
+done.addEventListener('click',()=>{const key='chakrata-mission-done-'+picker.value;localStorage.setItem(key,localStorage.getItem(key)==='1'?'0':'1');renderMission();});
+renderMission();
