@@ -15,8 +15,8 @@ tabs.forEach(tab=>tab.addEventListener('click',()=>{const n=tab.dataset.day;tabs
 const planCopy={open:'Go only after confirming road access, forest permissions, weather and a local guide. Start early and return before dark.',closed:'Skip the Moila Top trail. Do not try to push through snow, ice or a closed forest road. Choose a safe, locally recommended walk around Chakrata/Lokhandi, or enjoy a slower day at your stay.'};
 document.querySelectorAll('.switch').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.switch').forEach(b=>b.classList.toggle('active',b===btn));$('planResult').textContent=planCopy[btn.dataset.plan];}));
 // Budget calculator: split group-level ranges across the selected headcount.
-let people=4;function formatINR(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
-function updateBudget(){ $('peopleCount').textContent=people; const low=26000/people, high=38000/people; $('perPerson').textContent=formatINR(low)+'–'+formatINR(high); }
+let people=6;function formatINR(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
+function updateBudget(){ $('peopleCount').textContent=people; const low=34000/people, high=48000/people; $('perPerson').textContent=formatINR(low)+'–'+formatINR(high); }
 $('minusPeople').addEventListener('click',()=>{people=Math.max(1,people-1);updateBudget();});$('plusPeople').addEventListener('click',()=>{people=Math.min(12,people+1);updateBudget();});updateBudget();
 // Checklist progress persists in this browser.
 const items=[...document.querySelectorAll('.pack-item')];items.forEach((item,i)=>{item.checked=localStorage.getItem('chakrata-pack-'+i)==='1';item.addEventListener('change',()=>{localStorage.setItem('chakrata-pack-'+i,item.checked?'1':'0');updateProgress();});});
