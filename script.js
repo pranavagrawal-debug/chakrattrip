@@ -48,3 +48,7 @@ who.addEventListener('change',hideMission);
 peek.addEventListener('click',async()=>{if(shown){hideMission();return;}const name=who.value,code=codeBox.value.trim().toUpperCase();if(!name||!code){missionBox.textContent='Pick your name and enter your code.';return;}try{const text=await openMission(name,code);if(who.value!==name)return;shown=name;codeBox.value='';missionBox.textContent=text;peek.textContent='Hide it 🙈';done.hidden=false;markDone();}catch(e){missionBox.textContent='That code doesn’t match this name.';}});
 done.addEventListener('click',()=>{const key='chakrata-mission-'+shown;localStorage.setItem(key,localStorage.getItem(key)==='1'?'0':'1');markDone();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hideMission();});
+
+// Trip song: official YouTube player, loaded only when tapped. Closing it stops the music.
+const songBtn=$('songBtn'),songBox=$('songBox'),songFrame=$('songFrame');
+songBtn.addEventListener('click',()=>{const open=songBox.hidden;songBox.hidden=!open;songFrame.replaceChildren();if(open){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/lSPNH_rYKIg?autoplay=1&playsinline=1';f.title='Ilahi, sung by Arijit Singh';f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';songFrame.appendChild(f);}songBtn.textContent=open?'✕ Stop song':'🎵 Play trip song';songBtn.setAttribute('aria-expanded',String(open));});
