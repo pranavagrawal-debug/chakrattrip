@@ -51,4 +51,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hideMission
 
 // Trip song: official YouTube player, loaded only when tapped. Closing it stops the music.
 const songBtn=$('songBtn'),songBox=$('songBox'),songFrame=$('songFrame');
-songBtn.addEventListener('click',()=>{const open=songBox.hidden;songBox.hidden=!open;songFrame.replaceChildren();if(open){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/lSPNH_rYKIg?autoplay=1&playsinline=1';f.title='Ilahi, sung by Arijit Singh';f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';songFrame.appendChild(f);}songBtn.textContent=open?'✕ Stop song':'🎵 Play trip song';songBtn.setAttribute('aria-expanded',String(open));});
+function setSong(open){songBox.hidden=!open;songFrame.replaceChildren();if(open){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/lSPNH_rYKIg?autoplay=1&playsinline=1';f.title='Ilahi, sung by Arijit Singh';f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';songFrame.appendChild(f);}songBtn.textContent=open?'✕ Stop song':'🎵 Play trip song';songBtn.setAttribute('aria-expanded',String(open));}
+// Browsers block sound until the visitor taps, so the song starts on the first tap anywhere.
+const firstTap=e=>{document.removeEventListener('click',firstTap,true);if(!songBtn.contains(e.target))setSong(true);};
+document.addEventListener('click',firstTap,true);
+songBtn.addEventListener('click',()=>setSong(songBox.hidden));
