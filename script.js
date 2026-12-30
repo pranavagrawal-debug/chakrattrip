@@ -59,7 +59,7 @@ hideMission();busy=true;audio=new (window.AudioContext||window.webkitAudioContex
 let mission;try{mission=await openMission(name,code);}catch(e){hideMission();missionBox.textContent='That code doesn’t match this name.';return;}
 if(!busy||who.value!==name)return;if(!songBox.hidden)setSong(false);shown=name;codeBox.value='';pop.hidden=false;pop.classList.add('counting');q('.reveal-close').focus();
 ['3','2','1'].forEach((n,i)=>timers.push(setTimeout(()=>{q('.reveal-count').textContent=n;tone(48,audio.currentTime,.3,'sine',.5);},i*700)));
-timers.push(setTimeout(()=>{const face=q('.reveal-face');if(mission.p){const img=new Image();img.src=mission.p;img.alt=mission.n;face.appendChild(img);}else{face.textContent=mission.n[0];}q('h3').textContent=mission.n;q('.reveal-text').textContent=mission.t;pop.classList.remove('counting');pop.classList.add('open');markDone();burst();playTrack(mission.m);},2100));});
+timers.push(setTimeout(()=>{const face=q('.reveal-face');const photo=/junaid/i.test(mission.n)?'junaid.jpg':mission.p;if(photo){const img=new Image();img.src=photo;img.alt=mission.n;face.appendChild(img);}else{face.textContent=mission.n[0];}q('h3').textContent=mission.n;q('.reveal-text').textContent=mission.t;pop.classList.remove('counting');pop.classList.add('open');markDone();burst();playTrack(mission.m);},2100));});
 q('.reveal-close').addEventListener('click',hideMission);
 q('.reveal-done').addEventListener('click',()=>{const key='chakrata-mission-'+shown;localStorage.setItem(key,localStorage.getItem(key)==='1'?'0':'1');markDone();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)hideMission();});
