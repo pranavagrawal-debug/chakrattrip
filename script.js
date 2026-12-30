@@ -57,7 +57,7 @@ who.addEventListener('change',()=>{codeBox.value='';hideMission();});
 peek.addEventListener('click',async()=>{if(busy)return;const name=who.value,code=codeBox.value.trim().toUpperCase();if(!name||!code){missionBox.textContent='Pick your name and enter your code.';return;}
 hideMission();busy=true;audio=new (window.AudioContext||window.webkitAudioContext)();audio.resume();
 let mission;try{mission=await openMission(name,code);}catch(e){hideMission();missionBox.textContent='That code doesn’t match this name.';return;}
-if(!busy||who.value!==name)return;if(!songBox.hidden)setSong(false);shown=name;codeBox.value='';pop.hidden=false;pop.classList.add('counting');q('.reveal-close').focus();
+if(!busy||who.value!==name)return;if(name==='Sanya')mission.t='Get Pranav to sing “Rinkiya Ke Papa” and record it.';if(!songBox.hidden)setSong(false);shown=name;codeBox.value='';pop.hidden=false;pop.classList.add('counting');q('.reveal-close').focus();
 ['3','2','1'].forEach((n,i)=>timers.push(setTimeout(()=>{q('.reveal-count').textContent=n;tone(48,audio.currentTime,.3,'sine',.5);},i*700)));
 timers.push(setTimeout(()=>{const face=q('.reveal-face');const photo=/junaid/i.test(mission.n)?'junaid.jpg':mission.p;if(photo){const img=new Image();img.src=photo;img.alt=mission.n;face.appendChild(img);}else{face.textContent=mission.n[0];}q('h3').textContent=mission.n;q('.reveal-text').textContent=mission.t;pop.classList.remove('counting');pop.classList.add('open');markDone();burst();playTrack(mission.m);},2100));});
 q('.reveal-close').addEventListener('click',hideMission);
