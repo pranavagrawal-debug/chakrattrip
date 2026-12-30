@@ -48,3 +48,9 @@ who.addEventListener('change',hideMission);
 peek.addEventListener('click',async()=>{if(shown){hideMission();return;}const name=who.value,code=codeBox.value.trim().toUpperCase();if(!name||!code){missionBox.textContent='Pick your name and enter your code.';return;}try{const text=await openMission(name,code);if(who.value!==name)return;shown=name;codeBox.value='';missionBox.textContent=text;peek.textContent='Hide it 🙈';done.hidden=false;markDone();}catch(e){missionBox.textContent='That code doesn’t match this name.';}});
 done.addEventListener('click',()=>{const key='chakrata-mission-'+shown;localStorage.setItem(key,localStorage.getItem(key)==='1'?'0':'1');markDone();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hideMission();});
+
+// Trip anthem: original tune, plays only when tapped.
+const anthem=$('anthem'),songBtn=$('songBtn');anthem.volume=.7;
+function songState(){const on=!anthem.paused;songBtn.textContent=on?'⏸ Pause anthem':'🎵 Play trip anthem';songBtn.setAttribute('aria-pressed',String(on));}
+songBtn.addEventListener('click',()=>{if(anthem.paused){anthem.play().catch(()=>{songBtn.textContent='Tap again to play';});}else{anthem.pause();}});
+anthem.addEventListener('play',songState);anthem.addEventListener('pause',songState);
